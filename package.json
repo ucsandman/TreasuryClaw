@@ -13,7 +13,8 @@
     "test:policies": "node --env-file=.env scripts/policy-smoke-test.mjs",
     "verify:local": "npm test && node --check src/demo.js && node --check src/sepolia-swap.js && node --check src/erc8004.js && node --check src/onchain-receipts.js",
     "lint": "echo \"TODO: configure linter\"",
-    "build": "echo \"No build step - pure Node.js ESM\""
+    "build": "echo \"No build step - pure Node.js ESM\"",
+    "demo:buy-slipwatch": "node --env-file=.env scripts/buy-slipwatch.mjs"
   },
   "keywords": [
     "openclaw",
@@ -26,6 +27,8 @@
   "author": "Wes Sander (@wes_sander)",
   "license": "MIT",
   "dependencies": {
+    "@x402/evm": "^2.24.0",
+    "@x402/fetch": "^2.24.0",
     "agentcash": "^0.12.0",
     "dashclaw": "^2.5.0",
     "viem": "^2.0.0"

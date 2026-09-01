@@ -77,6 +77,19 @@ Use this to show live ETH price reads, portfolio analysis, DashClaw governance,
 and an Ethereum Mainnet decision receipt. The swap result in this path is
 intentionally mocked.
 
+### Mode C: x402 buyer for Slipwatch
+
+```bash
+node --env-file=.env scripts/buy-slipwatch.mjs https://<slipwatch-host>/api/risks            # guard only
+node --env-file=.env scripts/buy-slipwatch.mjs https://<slipwatch-host>/api/risks --execute  # record, wait for approval, pay
+```
+
+Buys one construction delay brief from Slipwatch over x402. The DashClaw
+"real-money spend" policy returns `require_approval`, the action lands in the
+Approvals inbox, and payment only happens after a human approves the exact
+amount. A client-side cap (`SLIPWATCH_MAX_USD`) refuses any 402 challenge
+above the approved price. Pays from the AgentCash wallet (`~/.agentcash/wallet.json`, already holding USDC on Base; x402 is gasless for the payer) unless `X402_BUYER_KEY` is set.
+
 ### Local verification
 
 ```bash
